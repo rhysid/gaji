@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Slip Gaji Borongan - <%= header.nama %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- KODE CSS KHUSUS BUAT NGERAPIIN PRINT -->
+    <style>
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 1.5cm;
+            }
+            body {
+                background-color: white !important;
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact;
+            }
+            .bg-light { background-color: white !important; }
+            .card { 
+                border: none !important; 
+                box-shadow: none !important; 
+                width: 100% !important;
+            }
+            .py-5 { padding-top: 0 !important; padding-bottom: 0 !important; }
+            .p-5 { padding: 10px !important; }
+            .col-md-8 { width: 100% !important; max-width: 100% !important; flex: 0 0 100% !important; }
+            
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            
+            .d-print-none { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-light py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card border-0 shadow">
+                    <div class="card-body p-5">
+                        
+                        <!-- HEADER STRUK -->
+                        <div class="text-center mb-4">
+                            <h3 class="fw-bold text-uppercase">SLIP GAJI BORONGAN</h3>
+                            <p class="text-muted mb-0">Zaryn.id</p>
+                        </div>
+                        
+                        <hr class="border-dark">
+                        
+                        <div class="row mb-3">
+                            <div class="col-6"><strong>ID Struk:</strong> <%= header.id_struk %></div>
+                            <div class="col-6 text-end"><strong>Tanggal:</strong> <%= header.tanggal %></div>
+                        </div>
+                        <div class="mb-4">
+                            <p class="mb-1"><strong>Nama Penjahit:</strong> <%= header.nama %></p>
+                            <p class="mb-1"><strong>Bagian:</strong> <%= header.jabatan %></p>
+                        </div>
+                        
+                        <!-- RINCIAN PEKERJAAN -->
+                        <table class="table table-bordered border-dark">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Jenis Pekerjaan (Baju)</th>
+                                    <th>Tarif Satuan</th>
+                                    <th>Jumlah (Pcs)</th>
+                                    <th class="text-end">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% items.forEach(item => { %>
+                                <tr>
+                                    <td><%= item.baju %></td>
+                                    <td>Rp <%= item.tarif_baju.toLocaleString('id-ID') %></td>
+                                    <td><%= item.jumlah_baju %></td>
+                                    <td class="text-end">Rp <%= item.subtotal.toLocaleString('id-ID') %></td>
+                                </tr>
+                                <% }) %>
+                                <tr class="table-active fw-bold fs-5">
+                                    <td colspan="3" class="text-end text-uppercase">Grand Total</td>
+                                    <td class="text-end text-success">Rp <%= grandTotal.toLocaleString('id-ID') %></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- TOMBOL AKSI -->
+                        <div class="text-center mt-5">
+                            <button onclick="window.print()" class="btn btn-success d-print-none btn-lg me-2">🖨️ Cetak / Save PDF</button>
+                            <button onclick="window.close()" class="btn btn-secondary d-print-none btn-lg">Tutup</button>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

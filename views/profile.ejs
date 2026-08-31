@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Pengaturan Akun - Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <span class="navbar-brand">Pengaturan Akun</span>
+            <div>
+                <a href="/admin" class="btn btn-outline-info btn-sm me-2">Kembali ke Dashboard</a>
+                <a href="/logout" class="btn btn-outline-danger btn-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                
+                <!-- Notifikasi / Alert -->
+                <% if (msg === 'info_updated') { %> <div class="alert alert-success">Email dan No. Telepon berhasil diperbarui!</div> <% } %>
+                <% if (msg === 'pass_updated') { %> <div class="alert alert-success">Password berhasil diganti!</div> <% } %>
+                <% if (msg === 'pass_mismatch') { %> <div class="alert alert-danger">Password baru dan konfirmasi tidak sama!</div> <% } %>
+                <% if (msg === 'pass_wrong') { %> <div class="alert alert-danger">Password lama salah!</div> <% } %>
+
+                <div class="row">
+                    <!-- Form Ubah Data Diri -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-primary text-white fw-bold">Update Kontak</div>
+                            <div class="card-body">
+                                <form action="/profile/update-info" method="POST">
+                                    <div class="mb-3">
+                                        <label class="form-label">Username</label>
+                                        <input type="text" class="form-control bg-light" value="<%= user.username %>" readonly>
+                                        <small class="text-muted">Username tidak bisa diubah.</small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" name="email" class="form-control" value="<%= user.email %>" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">No. Telepon / WhatsApp</label>
+                                        <input type="text" name="phone" class="form-control" value="<%= user.phone %>" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">Simpan Kontak</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Ubah Password -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-dark text-white fw-bold">Ganti Password</div>
+                            <div class="card-body">
+                                <form action="/profile/update-password" method="POST">
+                                    <div class="mb-3">
+                                        <label class="form-label">Password Lama</label>
+                                        <input type="password" name="old_password" class="form-control" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Password Baru</label>
+                                        <input type="password" name="new_password" class="form-control" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Konfirmasi Password Baru</label>
+                                        <input type="password" name="confirm_password" class="form-control" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-dark w-100">Update Password</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

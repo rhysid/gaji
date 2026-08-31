@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Dashboard Admin Payroll Penjahit</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- NAVBAR DIUPDATE -->
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <span class="navbar-brand">Admin Payroll Konveksi</span>
+            <div>
+                <a href="/master" class="btn btn-outline-warning btn-sm me-2">📁 Tambah Penjahit & Baju</a>
+                <a href="/profile" class="btn btn-outline-info btn-sm me-2">⚙️ Pengaturan Akun</a>
+                <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <!-- Form Input Pekerjaan -->
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-primary text-white fw-bold">Input Hasil Jahitan</div>
+                    <div class="card-body">
+                        <form action="/admin/input-kerja" method="POST">
+                            <div class="mb-3">
+                                <label>Pilih Penjahit</label>
+                                <select name="id_penjahit" class="form-select" required>
+                                    <option value="">-- Klik untuk Pilih --</option>
+                                    <% penjahits.forEach(p => { %>
+                                        <option value="<%= p.id %>"><%= p.nama %> (<%= p.jabatan %>)</option>
+                                    <% }) %>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label>Pilih Baju yang Dikerjakan</label>
+                                <select name="id_baju" class="form-select" required>
+                                    <option value="">-- Klik untuk Pilih --</option>
+                                    <% bajus.forEach(b => { %>
+                                        <option value="<%= b.id %>"><%= b.nama_baju %> - Uk. <%= b.ukuran %> (Rp <%= b.tarif_jahit.toLocaleString('id-ID') %>)</option>
+                                    <% }) %>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label>Total Baju Selesai (Pcs)</label>
+                                <input type="number" name="jumlah_baju" class="form-control" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">Simpan Kerjaan</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <!-- Tabel Belum Digaji -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-warning text-dark fw-bold">Penjahit Belum Digaji (Siap Cetak Struk)</div>
+                    <div class="card-body">
+                        <table class="table table-striped align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Total Pekerjaan</th>
+                                    <th>Total Uang (Sementara)</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% pending.forEach(p => { %>
+                                <tr>
+                                    <td><%= p.nama %></td>
+                                    <td><%= p.total_pekerjaan %> item jahit</td>
+                                    <td>Rp <%= p.total_sementara.toLocaleString('id-ID') %></td>
+                                    <td>
+                                        <form action="/admin/cetak-struk" method="POST">
+                                            <input type="hidden" name="nama" value="<%= p.nama %>">
+                                            <button type="submit" class="btn btn-success btn-sm">Cetak Gaji</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                                <% if(pending.length === 0) { %> <tr><td colspan="4" class="text-center text-muted">Belum ada kerjaan baru.</td></tr> <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabel Struk Selesai (DENGAN HYPERLINK) -->
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-success text-white fw-bold">Daftar Struk Gaji Selesai</div>
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>ID Struk</th>
+                                    <th>Nama</th>
+                                    <th>Tanggal Cetak</th>
+                                    <th>Grand Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% generated.forEach(g => { %>
+                                <tr>
+                                    <!-- Bagian ini yang diubah jadi Hyperlink (target="_blank" buat buka di tab baru) -->
+                                    <td>
+                                        <a href="/struk/<%= g.id_struk %>" target="_blank" class="text-decoration-none fw-bold text-primary text-decoration-underline">
+                                            <%= g.id_struk %>
+                                        </a>
+                                    </td>
+                                    <td><%= g.nama %></td>
+                                    <td><%= g.tanggal %></td>
+                                    <td class="fw-bold">Rp <%= g.grand_total.toLocaleString('id-ID') %></td>
+                                </tr>
+                                <% }) %>
+                                <% if(generated.length === 0) { %> <tr><td colspan="4" class="text-center text-muted">Belum ada struk tercetak.</td></tr> <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
